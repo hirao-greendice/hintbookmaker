@@ -830,3 +830,49 @@ pre {
     box-shadow: none;
   }
 }
+
+.themeToggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 25;
+}
+
+@media print {
+  .themeToggle {
+    display: none;
+  }
+}
+
+/* Dark mode: screen UI only. Book pages, PDF and print are intentionally untouched. */
+@media screen {
+  html:has(.appDark) {
+    background: #17181b;
+    scrollbar-color: #55585f #17181b;
+  }
+
+  .appDark .appHeader {
+    color-scheme: dark;
+    background: #202226;
+    border-bottom-color: #3a3d43;
+    color: #e6e6e6;
+  }
+
+  .appDark .previewArea {
+    background: #17181b;
+  }
+
+  .appDark .sheetMeta {
+    color: #b4b7bd;
+  }
+
+  .appDark .scrollNavButton {
+    border-color: #44474e;
+    background: rgba(42, 45, 50, 0.92);
+    color: #e6e6e6;
+  }
+
+  .appDark .scrollNavButton:hover {
+    background: #383c43;
+  }
+}

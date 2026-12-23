@@ -35,6 +35,7 @@ const DRIVE_IMAGE_MAX_WIDTH = 4000
 const SHEET_SOURCE_STORAGE_KEY = 'hintbookmaker.sheetSource'
 const APPS_SCRIPT_SOURCE_STORAGE_KEY = 'hintbookmaker.appsScriptSource'
 const PREVIEW_SCALE_STORAGE_KEY = 'hintbookmaker.previewScale'
+const DARK_MODE_STORAGE_KEY = 'hintbookmaker.darkMode'
 const PREVIEW_SCALE_MIN = 55
 const PREVIEW_SCALE_MAX = 100
 const PREVIEW_SCALE_STEP = 5
@@ -1919,6 +1920,14 @@ function App() {
     ),
   )
 
+  const [darkMode, setDarkMode] = useState(
+    () => window.localStorage.getItem(DARK_MODE_STORAGE_KEY) === 'on',
+  )
+
+  useEffect(() => {
+    window.localStorage.setItem(DARK_MODE_STORAGE_KEY, darkMode ? 'on' : 'off')
+  }, [darkMode])
+
   useEffect(() => {
     window.localStorage.setItem(SHEET_SOURCE_STORAGE_KEY, sheetSource)
   }, [sheetSource])
@@ -2030,7 +2039,7 @@ function App() {
   }
 
   return (
-    <main className="app">
+    <main className={darkMode ? 'app appDark' : 'app'}>
       <header className="appHeader">
         <div className="appHeaderBar">
           <label style={{ display: 'none' }} aria-hidden="true">
@@ -2298,6 +2307,23 @@ function App() {
           </section>
         )) ?? null}
       </section>
+
+      <button
+        type="button"
+        className="scrollNavButton themeToggle"
+        onClick={() => setDarkMode((current) => !current)}
+        aria-pressed={darkMode}
+        aria-label="ダークモード"
+        title={darkMode ? 'ライトモードに戻す' : 'ダークモードにする'}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          {darkMode ? (
+            <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM11 1h2v4h-2V1Zm0 18h2v4h-2v-4ZM1 11h4v2H1v-2Zm18 0h4v2h-4v-2ZM3.5 4.9l1.4-1.4 2.8 2.8-1.4 1.4-2.8-2.8Zm12.8 12.8 1.4-1.4 2.8 2.8-1.4 1.4-2.8-2.8ZM3.5 19.1l2.8-2.8 1.4 1.4-2.8 2.8-1.4-1.4ZM16.3 6.3l2.8-2.8 1.4 1.4-2.8 2.8-1.4-1.4Z" />
+          ) : (
+            <path d="M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1Z" />
+          )}
+        </svg>
+      </button>
 
       <nav className="scrollNav" aria-label="Page navigation">
         <button
